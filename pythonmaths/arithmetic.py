@@ -51,8 +51,15 @@ def divide(x: int | float, y: int | float) -> float:
         5.0
     >>> arithmetic.divide(5, 2)
         2.5
+    
+    I've added a try and except code block to catch a divide by zero error.
     """
-    return x / y
+    try:
+        return x / y
+    except ZeroDivisionError as e:
+        raise ZeroDivisionError(
+            "You can not divide by 0, please choose another value for 'y'."
+        ) from e
 
 
 def multiply(x: int | float, y: int | float) -> float:
